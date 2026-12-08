@@ -1,7 +1,7 @@
 var ORDER_URL = 'https://oneonestore.myeasyorders.com/';
 var DEFAULT_IMG = 'images/bags.jpeg';
 var SUB_IMG_DELAY = 3000;
-
+var dialBtn = box.querySelector('.voda-direct-btn') || box.querySelector('.voda-dial-btn');
 var OFFERS = [
   {
     title: 'على الشنط',

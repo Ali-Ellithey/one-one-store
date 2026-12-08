@@ -339,36 +339,40 @@
         </a>
       </div>
 
-      <!-- فودافون كاش -->
-      <div class="pm">
-        <span class="badge b-voda">فودافون كاش</span>
-        <div class="num" id="n2">01034230031</div>
+     <div class="pm">
+  <span class="badge b-voda">فودافون كاش</span>
+  <div class="num" id="n2">01034230031</div>
 
-        <button
-          class="copy"
-          type="button"
-          data-copy="01034230031"
-          data-target="n2"
-          data-code-target="voda-code-box"
-          onclick="handleVodafoneCopy(this)"
-        >
-          نسخ الرقم
-        </button>
+  <a
+    href="tel:*9*7*01034230031%23"
+    class="voda-direct-btn"
+  >
+    تحويل عبر فودافون كاش
+  </a>
 
-        <div id="voda-code-box" class="voda-code" style="display: none; margin-top: 10px;">
-          <div>كود التحويل السريع:</div>
-          <strong id="voda-ussd">*9*7*01034230031#</strong>
-          <button
-            type="button"
-            class="copy-code-btn"
-            onclick="copyText('*9*7*01034230031#', this)"
-          >
-            نسخ الكود   
-          </button>
-        </div>
-      </div>
+  <button
+    class="copy"
+    type="button"
+    data-copy="01034230031"
+    data-code-target="voda-code-box"
+  >
+    نسخ الرقم
+  </button>
+
+  <div id="voda-code-box" class="voda-code" aria-live="polite">
+    <span>كود تحويل فودافون كاش:</span>
+    <strong id="voda-ussd">*9*7*01034230031#</strong>
+    <div class="voda-actions">
+      <button
+        type="button"
+        class="copy-code-btn"
+        data-copy-code="*9*7*01034230031#"
+      >
+        نسخ الكود
+      </button>
     </div>
   </div>
+</div>
 </section>
 
       <!-- 7. google review (replace the href with the store's own review link) -->
