@@ -295,39 +295,81 @@
         </div>
       </section>
 
-      <!-- 6. payment -->
       <section aria-label="طرق الدفع">
-        <div class="wrap">
-          <h2 class="sec">طرق الدفع</h2>
-          <p class="sub">حوّلي على الرقم ده وابعتي لنا إيصال التحويل</p>
-          <div class="pay">
-            <div class="pm">
-              <span class="badge b-insta">إنستا باي</span>
-              <div class="num" id="n1">01200757230</div>
-              <button
-                class="copy"
-                type="button"
-                data-copy="01034230031"
-                data-target="n1"
-              >
-                نسخ الرقم
-              </button>
-            </div>
-            <div class="pm">
-              <span class="badge b-voda">فودافون كاش</span>
-              <div class="num" id="n2">01034230031</div>
-              <button
-                class="copy"
-                type="button"
-                data-copy="01034230031"
-                data-target="n2"
-              >
-                نسخ الرقم
-              </button>
-            </div>
-          </div>
+  <div class="wrap">
+    <h2 class="sec">طرق الدفع</h2>
+    <p class="sub">حوّلي على الرقم ده وابعتي لنا إيصال التحويل</p>
+    <div class="pay">
+      <!-- إنستا باي -->
+      <div class="pm">
+        <a
+          class="badge b-insta"
+          href="https://ipn.eg/S/peinu201200757230/instapay/1YkP5h"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="اضغط الرابط لارسال نقود الى peinu201200757230@instapay"
+        >
+          إنستا باي
+        </a>
+
+        <a
+          class="num"
+          id="n1"
+          href="https://ipn.eg/S/peinu201200757230/instapay/1YkP5h"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="اضغط الرابط لارسال نقود الى peinu201200757230@instapay"
+        >
+          01200757230
+        </a>
+
+        <p class="insta-info">
+          اضغط الرابط لارسال نقود الى<br />
+          <strong>peinu201200757230@instapay</strong><br />
+          <span>Powered by InstaPay</span>
+        </p>
+
+        <a
+          class="copy"
+          href="https://ipn.eg/S/peinu201200757230/instapay/1YkP5h"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          الدفع عبر إنستا باي
+        </a>
+      </div>
+
+      <!-- فودافون كاش -->
+      <div class="pm">
+        <span class="badge b-voda">فودافون كاش</span>
+        <div class="num" id="n2">01034230031</div>
+
+        <button
+          class="copy"
+          type="button"
+          data-copy="01034230031"
+          data-target="n2"
+          data-code-target="voda-code-box"
+          onclick="handleVodafoneCopy(this)"
+        >
+          نسخ الرقم
+        </button>
+
+        <div id="voda-code-box" class="voda-code" style="display: none; margin-top: 10px;">
+          <div>كود التحويل السريع:</div>
+          <strong id="voda-ussd">*9*7*01034230031#</strong>
+          <button
+            type="button"
+            class="copy-code-btn"
+            onclick="copyText('*9*7*01034230031#', this)"
+          >
+            نسخ الكود   
+          </button>
         </div>
-      </section>
+      </div>
+    </div>
+  </div>
+</section>
 
       <!-- 7. google review (replace the href with the store's own review link) -->
      <section aria-label="تقييم جوجل">

@@ -1,6 +1,6 @@
 var ORDER_URL = 'https://oneonestore.myeasyorders.com/';
 var DEFAULT_IMG = 'images/bags.jpeg';
-var SUB_IMG_DELAY = 3000; // مدة تبديل الصور داخل نفس الشريحة بالمللي ثانية
+var SUB_IMG_DELAY = 3000;
 
 var OFFERS = [
   {
@@ -19,29 +19,26 @@ var OFFERS = [
     title: 'على الإكسسوارات',
     text: 'سلاسل وإكسسوارات بأسعار نهاية العام',
     badge: 'خصم نهاية العام',
-    imgs: ['images/accessories.jpg' , 'images/accessoriess.png']
+    imgs: ['images/accessories.jpg', 'images/accessoriess.png']
   }
 ];
 
 var PRODUCTS = [
   { name: 'شنط',     en: 'Bags',      imgs: ['images/bags.jpeg', 'images/bagss.jpeg'] },
   { name: 'ميك أب',  en: 'Makeup',    imgs: ['images/maukeb.jpg', 'images/maukebb.jpg'] },
-  { name: 'سلاسل',   en: 'Necklaces', imgs: ['images/accessories.jpg','images/accessoriess.png'] },
+  { name: 'سلاسل',   en: 'Necklaces', imgs: ['images/accessories.jpg', 'images/accessoriess.png'] },
   { name: 'كوزمتكس', en: 'Cosmetics', imgs: ['images/skin.webp', 'images/skinn.webp'] },
   { name: 'عطور',    en: 'Perfumes',  imgs: ['images/perfumes.jpg', 'images/perfumess.avif'] }
 ];
 
 (function () {
   function esc(t) {
-    return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
-      return {
-        "&": "&",
-        "<": "<",
-        ">": ">",
-        '"': '"',
-        "'": "'"
-      }[c];
-    });
+    return String(t == null ? '' : t)
+      .replace(/&/g, '&')
+      .replace(/</g, '<')
+      .replace(/>/g, '>')
+      .replace(/"/g, '"')
+      .replace(/'/g, '');       
   }
 
   function cleanImg(src) {
@@ -261,18 +258,66 @@ var PRODUCTS = [
   initSlider(document.getElementById('offers'), 5500);
   initSlider(document.getElementById('products'), 4500);
 
+  function copyToClipboard(text, onSuccess, onFail) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(onSuccess).catch(function () {
+        if (fallbackCopy(text)) onSuccess();
+        else if (onFail) onFail();
+      });
+    } else if (fallbackCopy(text)) {
+      onSuccess();
+    } else if (onFail) {
+      onFail();
+    }
+  }
+
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
   document.querySelectorAll('[data-copy]').forEach(function (b) {
     b.addEventListener('click', function () {
-      var label = 'نسخ الرقم';
+      var originalText = b.textContent;
+      var val = b.getAttribute('data-copy');
+      var codeBoxId = b.getAttribute('data-code-target');
+
       function done(msg) {
         b.textContent = msg;
-        setTimeout(function () { b.textContent = label; }, 2200);
+        setTimeout(function () { b.textContent = originalText; }, 2200);
       }
-      try {
-        navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function () { done('تم النسخ'); });
-      } catch (e) {
-        done('انسخ الرقم');
+
+      copyToClipboard(
+        val,
+        function () { done('تم النسخ'); },
+        function () { done('انسخ الرقم'); }
+      );
+
+      if (codeBoxId) {
+        var box = document.getElementById(codeBoxId);
+        if (box) box.style.display = 'block';
       }
     });
   });
+
+  window.copyText = function (text, btnElement) {
+    var originalText = btnElement ? btnElement.textContent : '';
+    copyToClipboard(text, function () {
+      if (btnElement) {
+        btnElement.textContent = 'تم النسخ';
+        setTimeout(function () { btnElement.textContent = originalText; }, 2000);
+      }
+    });
+  };
 })();

@@ -521,8 +521,8 @@ img.sub-rotator {
 .pay {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  max-width: 640px;
+  gap: 14px;
+  max-width: 680px;
   margin-inline: auto;
 }
 
@@ -530,12 +530,20 @@ img.sub-rotator {
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--surface);
-  padding: 16px;
+  padding: 18px 16px;
   display: grid;
-  gap: 6px;
+  gap: 8px;
   justify-items: center;
+  align-content: start;
   text-align: center;
   min-width: 0;
+  box-shadow: 0 4px 14px rgba(36, 30, 18, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.pm:hover {
+  border-color: var(--gold);
+  box-shadow: 0 8px 20px rgba(36, 30, 18, 0.07);
 }
 
 .badge {
@@ -544,20 +552,65 @@ img.sub-rotator {
   border-radius: 999px;
   color: #ffffff;
   font-weight: 800;
+  font-size: 0.9rem;
   letter-spacing: 0.01em;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+a.badge:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
 }
 
 .b-insta { background: #6a2fb0; }
 .b-voda { background: #e60000; }
 
 .pm .num {
-  font-size: clamp(1.15rem, 4.8vw, 1.4rem);
+  font-size: clamp(1.15rem, 4.8vw, 1.42rem);
   font-weight: 800;
   letter-spacing: 0.04em;
   color: var(--ink);
   direction: ltr;
   unicode-bidi: isolate;
   font-variant-numeric: tabular-nums;
+  transition: color 0.2s ease;
+}
+
+a.pm .num:hover,
+a.num:hover {
+  color: #6a2fb0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.insta-info {
+  margin: 2px 0 4px;
+  padding: 8px 12px;
+  width: 100%;
+  border-radius: 12px;
+  background: #f8f3fc;
+  border: 1px dashed #d3bce9;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.insta-info strong {
+  display: inline-block;
+  margin-block: 2px;
+  color: #532091;
+  font-size: 0.84rem;
+  direction: ltr;
+  unicode-bidi: isolate;
+  word-break: break-all;
+}
+
+.insta-info span {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #6a2fb0;
+  letter-spacing: 0.02em;
 }
 
 .copy {
@@ -565,17 +618,81 @@ img.sub-rotator {
   background: var(--surface-2);
   color: var(--ink);
   border-radius: 999px;
-  padding: 6px 18px;
-  min-height: 36px;
+  padding: 7px 20px;
+  min-height: 38px;
   font: inherit;
   font-size: 0.85rem;
+  font-weight: 700;
   cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
 
 .copy:hover {
   border-color: var(--gold);
   background: #efe3c4;
+  transform: translateY(-1px);
+}
+
+a.copy {
+  background: linear-gradient(180deg, var(--gold-soft), var(--gold));
+  border-color: var(--gold);
+  color: var(--ink);
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(201, 150, 47, 0.25);
+}
+
+a.copy:hover {
+  background: linear-gradient(180deg, #f2cf78, var(--gold));
+  border-color: var(--gold-deep);
+}
+
+.voda-code {
+  margin-top: 8px;
+  padding: 10px 12px;
+  width: 100%;
+  border-radius: 12px;
+  background: #fff5f5;
+  border: 1px solid #ffd4d4;
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.voda-code strong {
+  color: #b90000;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  direction: ltr;
+  unicode-bidi: isolate;
+  background: #ffffff;
+  padding: 4px 12px;
+  border-radius: 8px;
+  border: 1px dashed #f0a8a8;
+}
+
+.copy-code-btn {
+  border: 1px solid #e60000;
+  background: #ffffff;
+  color: #c40000;
+  border-radius: 999px;
+  padding: 4px 14px;
+  min-height: 32px;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.copy-code-btn:hover {
+  background: #e60000;
+  color: #ffffff;
 }
 
 /* ---------- google review ---------- */
@@ -781,7 +898,11 @@ footer small {
   .card,
   .slides-row,
   .badge-sale,
-  img.sub-rotator {
+  img.sub-rotator,
+  .pm,
+  .badge,
+  .copy,
+  .copy-code-btn {
     transition: none;
     animation: none;
   }
