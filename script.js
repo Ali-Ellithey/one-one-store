@@ -1,7 +1,7 @@
 var ORDER_URL = 'https://oneonestore.myeasyorders.com/';
 var DEFAULT_IMG = 'images/bags.jpeg';
 var SUB_IMG_DELAY = 3000;
-var dialBtn = box.querySelector('.voda-direct-btn') || box.querySelector('.voda-dial-btn');
+
 var OFFERS = [
   {
     title: 'على الشنط',
@@ -31,14 +31,14 @@ var PRODUCTS = [
   { name: 'عطور',    en: 'Perfumes',  imgs: ['images/perfumes.jpg', 'images/perfumess.avif'] }
 ];
 
-(function () {
+document.addEventListener('DOMContentLoaded', function () {
   function esc(t) {
     return String(t == null ? '' : t)
-      .replace(/&/g, '&')
-      .replace(/</g, '<')
-      .replace(/>/g, '>')
-      .replace(/"/g, '"')
-      .replace(/'/g, '');       
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
 
   function cleanImg(src) {
@@ -258,66 +258,130 @@ var PRODUCTS = [
   initSlider(document.getElementById('offers'), 5500);
   initSlider(document.getElementById('products'), 4500);
 
-  function copyToClipboard(text, onSuccess, onFail) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
+  function copyTextSafe(text, onSuccess, onFail) {
+    if (!text) {
+      if (onFail) onFail();
+      return;
+    }
+
+    if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(onSuccess).catch(function () {
-        if (fallbackCopy(text)) onSuccess();
+        if (fallbackExecCopy(text)) onSuccess();
         else if (onFail) onFail();
       });
-    } else if (fallbackCopy(text)) {
+    } else if (fallbackExecCopy(text)) {
       onSuccess();
     } else if (onFail) {
       onFail();
     }
   }
 
-  function fallbackCopy(text) {
+  function fallbackExecCopy(text) {
     try {
       var ta = document.createElement('textarea');
       ta.value = text;
+      ta.setAttribute('readonly', '');
       ta.style.position = 'fixed';
-      ta.style.opacity = '0';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.opacity = '0.01';
       document.body.appendChild(ta);
+      ta.focus();
       ta.select();
+      ta.setSelectionRange(0, text.length);
       var ok = document.execCommand('copy');
       document.body.removeChild(ta);
       return ok;
-    } catch (e) {
+    } catch (err) {
       return false;
     }
   }
 
-  document.querySelectorAll('[data-copy]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var originalText = b.textContent;
-      var val = b.getAttribute('data-copy');
-      var codeBoxId = b.getAttribute('data-code-target');
+  document.addEventListener('click', function (e) {
+    var copyBtn = e.target.closest('[data-copy]');
+    if (copyBtn) {
+      var originalLabel = copyBtn.getAttribute('data-label') || copyBtn.textContent.trim();
+      copyBtn.setAttribute('data-label', originalLabel);
 
-      function done(msg) {
-        b.textContent = msg;
-        setTimeout(function () { b.textContent = originalText; }, 2200);
+      var phoneNum = (copyBtn.getAttribute('data-copy') || '').trim();
+      var boxId = copyBtn.getAttribute('data-code-target');
+      var fullCode = '*9*7*' + phoneNum + '#';
+
+      var cardEl = copyBtn.closest('.pm');
+      var dialBtn = cardEl
+        ? cardEl.querySelector('.voda-direct-btn, .voda-dial-btn')
+        : null;
+
+      if (boxId) {
+        var box = document.getElementById(boxId);
+        if (box) {
+          box.classList.add('is-open');
+          var ussdEl = box.querySelector('#voda-ussd');
+          var copyCodeBtn = box.querySelector('[data-copy-code]');
+          if (!dialBtn) {
+            dialBtn = box.querySelector('.voda-direct-btn, .voda-dial-btn');
+          }
+
+          if (ussdEl) ussdEl.textContent = fullCode;
+          if (copyCodeBtn) copyCodeBtn.setAttribute('data-copy-code', fullCode);
+        }
       }
 
-      copyToClipboard(
-        val,
-        function () { done('تم النسخ'); },
-        function () { done('انسخ الرقم'); }
+      if (dialBtn) {
+        dialBtn.setAttribute('href', 'tel:' + encodeURIComponent(fullCode));
+      }
+
+      copyTextSafe(
+        phoneNum,
+        function () {
+          copyBtn.textContent = 'تم النسخ ✓';
+          setTimeout(function () {
+            copyBtn.textContent = originalLabel;
+          }, 2200);
+        },
+        function () {
+          copyBtn.textContent = 'انسخ الرقم يدويًا';
+          setTimeout(function () {
+            copyBtn.textContent = originalLabel;
+          }, 2200);
+        }
       );
+      return;
+    }
 
-      if (codeBoxId) {
-        var box = document.getElementById(codeBoxId);
-        if (box) box.style.display = 'block';
-      }
-    });
+    var codeBtn = e.target.closest('[data-copy-code]');
+    if (codeBtn) {
+      var codeLabel = codeBtn.getAttribute('data-label') || codeBtn.textContent.trim();
+      codeBtn.setAttribute('data-label', codeLabel);
+      var codeVal = (codeBtn.getAttribute('data-copy-code') || '').trim();
+
+      copyTextSafe(
+        codeVal,
+        function () {
+          codeBtn.textContent = 'تم نسخ الكود ✓';
+          setTimeout(function () {
+            codeBtn.textContent = codeLabel;
+          }, 2200);
+        },
+        function () {
+          codeBtn.textContent = 'انسخ الكود يدويًا';
+          setTimeout(function () {
+            codeBtn.textContent = codeLabel;
+          }, 2200);
+        }
+      );
+    }
   });
 
   window.copyText = function (text, btnElement) {
     var originalText = btnElement ? btnElement.textContent : '';
-    copyToClipboard(text, function () {
+    copyTextSafe(text, function () {
       if (btnElement) {
-        btnElement.textContent = 'تم النسخ';
-        setTimeout(function () { btnElement.textContent = originalText; }, 2000);
+        btnElement.textContent = 'تم النسخ ✓';
+        setTimeout(function () {
+          btnElement.textContent = originalText;
+        }, 2000);
       }
     });
   };
-})();
+});
